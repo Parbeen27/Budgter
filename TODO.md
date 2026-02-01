@@ -1,0 +1,4 @@
+- [x] Add 'member' column to transactions table in database_helper.dart
+- [x] Update group_expense_page.dart to insert transactions with 'member' field for group expenses
+- [x] Update transactions_page.dart to filter transactions to show only personal and 'Me' group expenses
+- [x] Update stats_page.dart _getCategoryTotals to filter expenses for bar graph to only personal and 'Me' group expenses
