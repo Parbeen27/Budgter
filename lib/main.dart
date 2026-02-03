@@ -10,15 +10,26 @@ import 'pages/group_expense_page.dart';
 import 'pages/transactions_page.dart';
 import 'pages/loan_page.dart';
 
+import 'package:flutter/foundation.dart';
+
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await DatabaseHelper().database; // Initialize SQLite database
+
+  if (!kIsWeb) {
+    await DatabaseHelper().database; // ❌ skip on web
+  }
 
   final prefs = await SharedPreferences.getInstance();
   final isDarkMode = prefs.getBool('isDarkMode') ?? false;
 
-  runApp(FinanceManagerApp(initialThemeMode: isDarkMode ? ThemeMode.dark : ThemeMode.light));
+  runApp(
+    FinanceManagerApp(
+      initialThemeMode:
+          isDarkMode ? ThemeMode.dark : ThemeMode.light,
+    ),
+  );
 }
+
 
 class FinanceManagerApp extends StatefulWidget {
   final ThemeMode initialThemeMode;
